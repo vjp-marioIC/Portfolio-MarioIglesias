@@ -1,0 +1,15 @@
+<section class="contenedor">
+    @if(cargaCompletada) {
+        <app-contenedor-banners></app-contenedor-banners>
+
+        @if(inmuebles.length > 0) {
+            @for( inmueble of inmuebles; track inmueble.id){
+                <app-ficha-inmueble [datosUsuario]="datosUsuarioYEstado" [datos]="inmueble"></app-ficha-inmueble>
+            }
+        } @else {
+            <app-no-finder [datos] = "datos"></app-no-finder>
+        }
+    } @else {
+        <app-preloader></app-preloader>
+    }
+</section>

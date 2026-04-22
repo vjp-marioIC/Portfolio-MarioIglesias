@@ -1,0 +1,47 @@
+<article class="contenedor">
+    <header class="carousel-ficha">
+        <app-carousel-ficha [datosInmueble]="datos" />
+    </header>
+    
+
+    <footer class="datos-generales" [routerLink]="['/detail-inmueble', datos.id]">
+        <!-- <footer class="datos-generales"> -->
+
+        <header class="cabecera-datos">
+            <h3 class="claim">{{datos.claim}} {{datos.poblacion.nombre | parentesis}}</h3>
+
+            <p class="precio">{{datos.precio | euros}}</p>
+            <p class="descripcion">{{datos.descripcion}}</p>
+        </header>
+
+        <footer class="footer-datos">
+            <div class="iconos">
+                <div class="icono">
+                    <span>{{datos.banhos}}</span>
+                    <img src="assets/img/004-bathtub.svg" alt="icono número de baños">
+                </div>
+                <div class="icono">
+                    <span>{{datos.habitaciones}}</span>
+                    <img src="assets/img/017-bed.svg" alt="icono número de habitaciones">
+                </div>
+                <div class="icono">
+                    <span>{{datos.planta}}</span>
+                    <img src="assets/img/011-office building.svg" alt="icono planta del inmueble">
+                </div>
+                <div class="icono">
+                    <span>{{datos.superficieConstruida}} m2</span>
+                    <img src="assets/img/008-house plan.svg" alt="icono superficie del inmueble">
+                </div>
+            </div>
+        </footer>
+    </footer>
+
+    <!-- EL BOTÓN DE ADMINISTRACIÓN SOLO APARECERÁ SI EL USUARIO ESTÁ REGISTRADO Y ES ADMINISTRADOR -->
+    @if((datosUsuario.logueado && datosUsuario.rol === "[ROLE_ADMIN]") || (datosUsuario.logueado && datosUsuario.rol === "[ROLE_SUPER_ADMIN]")) {
+        <app-boton-admin class="boton-admin" [idInmueble]="datos.id!" />
+    }
+
+    <!-- EL CORAZON FAVORITOS SERÁ UTILIZAVLE SI EL USUARIO ESTÁ LOGEADO, DE LO CONTRARIO AL PULSARLO TE LLEVA A LOGIN-->
+    <!-- La admiración indica que GARANTIZAMOS que ese dato no va a ser null ni undefined -->
+    <app-corazon-favoritos [idInmueble]="datos.id!" class="corazon-favoritos" />
+</article>
