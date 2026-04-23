@@ -1,0 +1,56 @@
+svg {
+    width: 510px;
+    height: 580px;
+}
+
+g {
+    transform: scale(0.9);
+}
+
+/* Estilos de las zonas */
+
+.azul {
+    fill: rgb(35, 66, 243);
+}
+
+.verde {
+    fill: rgb(129, 245, 41);
+}
+
+.rojo {
+    fill: rgb(246, 38, 38);
+}
+
+.amarillo {
+    fill: rgb(251, 255, 0);
+}
+
+.violeta {
+    fill: rgb(131, 43, 213);
+}
+
+.marron {
+    fill: rgb(196, 135, 22);
+}
+
+path {
+    cursor: pointer;
+    fill-opacity: 0.4;
+    fill-rule: evenodd;
+    stroke: black;
+    stroke-width: 1;
+    stroke-opacity: 1;
+    transition: all 0.2s;
+}
+
+/* Hover de zonas y estilos al seleccionar */
+
+.zona:hover {
+    fill-opacity: 1;
+    stroke-width: 3;
+}
+
+.zona.seleccionada {
+    fill-opacity: 1;
+    stroke-width: 5;
+}

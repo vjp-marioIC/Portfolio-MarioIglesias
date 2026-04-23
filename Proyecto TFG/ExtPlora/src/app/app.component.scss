@@ -1,0 +1,41 @@
+body {
+    margin: 0;
+}
+
+nav {
+    background-color: #3B2417;
+}
+
+img.logo {
+    width: 70px;
+}
+
+img.fotoPerfil {
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nombrePerfilUsuario {
+    margin-top: 20px;
+}
+
+.nombrePerfilUsuario ul {
+    width: 15%;
+    text-align: center;
+    margin: auto;
+    padding: 0;
+}
+
+.nombrePerfilUsuario ul li {
+    padding: 5px;
+}
+
+.botonCerrarSesion:hover {
+    cursor: pointer;
+    background-color: rgb(231, 231, 231);
+}
+
+footer {
+    background-color: #3B2417;
+}

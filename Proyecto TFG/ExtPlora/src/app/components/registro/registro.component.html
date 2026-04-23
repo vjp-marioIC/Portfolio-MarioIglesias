@@ -1,0 +1,58 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark text-light p-4">
+
+                <!-- Título del formulario de registro -->
+                <div class="card-header text-center">
+                    <h2>Crear cuenta</h2>
+                </div>
+
+                <!-- Formulario de registro -->
+                <div class="card-body mx-auto w-75">
+                    <form [formGroup]="registroForm" (ngSubmit)="guardarDatos()">
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" id="nombre" class="form-control" formControlName="nombre">
+                                @if(submitted && registroForm.controls['nombre'].invalid) {
+                                    <p class="text-danger">El nombre es obligatorio y debe tener al menos 3 caracteres.</p>
+                                }
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="email" class="form-control" formControlName="email">
+                                @if(submitted && registroForm.controls['email'].invalid) {
+                                    <p class="text-danger">Introduzca un correo válido.</p>
+                                }
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" class="form-control" formControlName="password">
+                                @if(submitted && registroForm.controls['password'].invalid) {
+                                    <p class="text-danger">La contraseña debe tener al menos 8 caracteres.</p>   
+                                }
+                        </div>
+
+                        <!-- Repetir contraseña -->
+                        <div class="mb-3">
+                            <label for="confirmacionPassword" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" id="confirmacionPassword" class="form-control" formControlName="confirmacionPassword">
+                                @if(submitted && registroForm.hasError('notMatching')) {
+                                    <p class="text-danger">Las contraseñas no coinciden.</p>
+                                }
+                        </div>
+
+                        <!-- Botón de registro -->
+                        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

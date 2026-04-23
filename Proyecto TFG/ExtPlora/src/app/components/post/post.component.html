@@ -1,0 +1,26 @@
+<div class="card mb-3 tarjetaPost">
+
+    <!-- Datos del post -->
+    <div class="card-body">
+        <h5 class="card-text">{{ post.nombre }}</h5>
+        <p class="card-text">
+            <strong>
+                De <a [routerLink]="['/perfilUsuario/' + post.idUsuario]">{{ post.nombreUsuario }}</a>
+            </strong>
+        </p>
+        <p class="card-text">{{ post.texto }}</p>
+        <small class="text-muted">{{ post.fecha | date:'short' }}</small>
+
+        <!-- Comentarios del post -->
+        <div class="mt-3">
+            <h6>Comentarios</h6>
+            @for(comentarioPost of comentariosPost; track comentarioPost.id) {
+                <app-comentario-post [comentarioPost]="comentarioPost"></app-comentario-post>
+            }
+
+            <textarea [(ngModel)]="nuevoComentario" class="form-control mb-2" rows="2" placeholder="Escribe un comentario . . ."></textarea>
+            
+            <button class="btn btn-primary" (click)="agregarComentario()">Comentar</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+.containerChat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.fotoNombre {
+  z-index: 1;
+}
+
+.imgRedonda {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mensajes {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}

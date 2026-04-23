@@ -1,0 +1,100 @@
+<div class="d-flex flex-column min-vh-100">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg  navbar-dark mb-4 sticky-top">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center mx-lg-3" [routerLink]="['/paginaPrincipal']"
+                [routerLinkActive]="['active']">
+                <img src="../assets/Logo.png" alt="Logo" class="logo">
+            </a>
+
+            <!-- Para pantallas pequeñas -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuDesplegable"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Pestañas -->
+            <div class="collapse navbar-collapse d-lg-flex flex-lg-row text-lg-start flex-column text-center px-5"
+                id="menuDesplegable">
+                <ul class="navbar-nav me-auto mx-lg-0 mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" [routerLink]="['/paginaPrincipal']"
+                            [routerLinkActive]="['active']">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" [routerLink]="['/buscador']" [routerLinkActive]="['active']">Buscador</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" [routerLink]="['/foro']" [routerLinkActive]="['active']">Foro</a>
+                    </li>
+
+                    <!-- Si el usuario está loggeado, aparecen estos enlaces también -->
+                    @if(usuario) {
+                    <li class="nav-item">
+                        <a class="nav-link" [routerLink]="['/mensajesDirectosBandeja']"
+                            [routerLinkActive]="['active']">Mensajes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" [routerLink]="['/configuracion']"
+                            [routerLinkActive]="['active']">Configuración</a>
+                    </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Si el usuario no está loggeado, aparecen los siguientes enlaces -->
+                    @if(!usuario) {
+                    <li class="nav-item">
+                        <a class="nav-link" [routerLink]="['/registro']" [routerLinkActive]="['active']">Registro</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" [routerLink]="['/login']" [routerLinkActive]="['active']">Login</a>
+                    </li>
+
+                    <!-- Si el usuario está loggeado, aparecen estos enlaces -->
+                    } @else {
+                    <li class="nav-item dropdown text-center nombrePerfilUsuario">
+                        <a [routerLink]="['/perfilUsuario/' + idUsuario]" routerLinkActive="active" class="fotoPerfil" (click)="recargar()">
+                            <img [src]="'http://localhost/ExtPlora/imagenes/imgUsuarios/' + usuario.foto"
+                                alt="Foto de {{ usuario.nombre }}" class="img-fluid fotoPerfil">
+                        </a>
+                        <a class="nav-link dropdown-toggle" href="#" id="cerrarSesionUsuario" role="button"
+                            data-bs-toggle="dropdown"> {{ usuario.nombre }} </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cerrarSesionUsuario">
+                            <li class="nav-item">
+                                <a class="dropdown-item" [routerLink]="['/crearSitio']"
+                                    [routerLinkActive]="['active']">Crear Publicación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="dropdown-item botonCerrarSesion" (click)="cerrarSesion()">Cerrar Sesión</a>
+                            </li>
+                        </ul>
+                    </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal de la página -->
+    <div class="container flex-grow-1">
+        <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer de la aplicación -->
+    <footer class="text-light py-3 mt-5">
+        <div class="container text-center">
+            <p>
+                <span class="mx-2">© ({{ yearActual }}) <i class="bi bi-search"></i> ExtPlora</span>
+                |
+                <a href="#" class="text-light mx-2">Términos de Servicio</a>
+                |
+                <a href="#" class="text-light mx-2">Política de Privacidad</a>
+            </p>
+        </div>
+    </footer>
+</div>

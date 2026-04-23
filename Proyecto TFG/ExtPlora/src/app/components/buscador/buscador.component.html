@@ -1,0 +1,39 @@
+<div class="containerBuscador p-5">
+    <div class="row">
+        <!-- Formulario -->
+        <div class="col-md-5 mx-4 formulario">
+            <h1 class="mt-4 mb-5 text-center">Buscar Sitios</h1>
+
+            <form [formGroup]="buscarSitioForm" (ngSubmit)="bucarSitios()">
+                <!-- Nombre del sitio -->
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input id="nombre" formControlName="nombre" class="form-control" placeholder="Ingresa el nombre del sitio" />
+                </div>
+
+                <!-- Zona del sitio -->
+                <div class="mb-3">
+                    <p>Selecciona la zona</p>
+                    <app-mapa (enviarIdZona)="actualizarIdZona($event)"></app-mapa>
+                </div>
+
+                <!-- Botón de búsqueda -->
+                <button type="submit" class="btn btn-primary mb-3">Buscar</button>
+            </form>
+        </div>
+
+        <!-- Lista de sitios -->
+        <div class="col-md-6 listaSitios">
+            <h1 class="mt-4 mb-5 text-center">Sitios</h1>
+
+            <div class="row">
+                <!-- Muestra todos los sitios de la aplicación -->
+                @for (sitio of sitios; track sitio.id) {
+                <div class="col-md-6 mb-4">
+                    <app-tarjeta-sitio [sitio]="sitio"></app-tarjeta-sitio>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="containerConfiguracion mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 cardConfiguracion">
+                <div class="card-header text-center pt-4">
+                    <h2>Configuración</h2>
+                </div>
+
+                <div class="card-body mx-auto w-75 mb-4">
+                    <form [formGroup]="usuarioForm" (ngSubmit)="guardarCambios()" class="p-4">
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Cambiar Nombre de Usuario</label>
+                            <input id="nombre" formControlName="nombre" class="form-control"
+                                placeholder="Ingresa tu nuevo nombre">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="foto" class="form-label">Cambiar Foto de Perfil</label>
+                            <input id="foto" class="form-control" type="file" accept="image/*"
+                                (change)="seleccionarImg($event)">
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-primary mt-3">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+
+
+                <div class="text-center mb-5 mx-auto w-75 p-4 letraYtema">
+                    <label for="tamanoLetra" class="form-label">Tamaño de la letra:</label>
+
+                    <select id="tamanoLetra" class="form-select" (change)="cambiarTamanoLetra($event)">
+                        <option class="text-center" selected>Selecciona el tamaño de la letra</option>
+                        <option value="pequena">Pequeña</option>
+                        <option value="mediana">Mediana</option>
+                        <option value="grande">Grande</option>
+                    </select>
+
+                    <div class="form-check form-switch d-flex justify-content-center align-items-center mt-4">
+                        <input class="form-check-input" type="checkbox" id="switchTema" (change)="cambiarTema()"
+                            [checked]="modoOscuro">
+                        <label class="form-check-label ms-2" for="switchTema">Cambiar tema Oscuro/Claro</label>
+                    </div>
+                </div>
+
+                <div class="text-center mb-2 mx-auto">
+                    <button type="button" class="btn btn-danger" (click)="eliminarCuenta()">Eliminar Cuenta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

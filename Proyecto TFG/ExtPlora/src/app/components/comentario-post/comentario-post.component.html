@@ -1,0 +1,12 @@
+<div class="border rounded p-2 mb-2">
+    <p class="mb-1">
+        <strong>
+            De 
+            <a [routerLink]="['/perfilUsuario/' + comentarioPost.idUsuario]">
+                {{ comentarioPost.nombreUsuario }}
+            </a>
+        </strong>
+    </p>
+    <p class="mb-1">{{ comentarioPost.texto }}</p>
+    <small class="text-muted">{{ comentarioPost.fecha | date:'short' }}</small>
+</div>

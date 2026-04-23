@@ -1,0 +1,48 @@
+<div class="containerPerfilUsuario">
+  <div class="row">
+    <!-- INFORMACIÓN PERFIL -->
+    <div class="col-md-12">
+      <div class="card d-flex flex-row position-relative cardPerfilUsuario">
+        <!-- COLUMNA FOTO PERFIL -->
+        <div class="col-md-4 d-flex justify-content-center align-items-center">
+          <img [src]="'http://localhost/ExtPlora/imagenes/imgUsuarios/' + usuario?.foto" class="card-img-top img-fluid fotoPerfil"
+            alt="Foto de {{ usuario?.nombre }}">
+        </div>
+
+        <!-- COLUMNA INFORMACIÓN USUARIO -->
+        <div class="card-body col-md-8">
+          <h5 class="card-title">{{ usuario?.nombre }}</h5>
+          <p class="correoElectronico"><i class="bi bi-envelope"></i> {{ usuario?.email }}</p>
+
+          <div>
+            <p>Publicaciones: {{ sitiosPublicados.length }}</p>
+          </div>
+
+          @if (idPerfil !== idUsuario) {
+            <a [routerLink]="['/mensajeDirectoChat/' + idPerfil]" [routerLinkActive]="['active']" class="enlaceMensajeDirecto">
+              Enviar Mensaje Directo <i class="bi bi-send iconoPerfilUsuario"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- FOTOS -->
+    <div class="col-12 mt-5">
+      <div class="row text-center mb-4 divPublicaciones">
+        <h5>
+          <i class="bi bi-images"></i>
+          Publicaciones
+        </h5>
+      </div>
+
+      <div class="row">
+        @for(sitio of sitiosPublicados; track sitio.id) {
+          <div class="col-md-4 mb-4">
+            <app-tarjeta-sitio [sitio]="sitio"></app-tarjeta-sitio>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

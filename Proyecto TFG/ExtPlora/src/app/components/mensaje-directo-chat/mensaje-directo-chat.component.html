@@ -1,0 +1,28 @@
+<div class="containerChat border rounded">
+   <!-- ENCABEZADO DEL CHAT -->
+    <div class="d-flex align-items-center p-3 sticky-top fotoNombre">
+        <img [src]="'http://localhost/ExtPlora/imagenes/imgUsuarios/' + receptor.foto"
+        alt="Foto de {{receptor.nombre}}"
+        class="imgRedonda me-3">
+        <h5 class="mb-0">
+            <a [routerLink]="['/perfilUsuario/' + receptorId]">{{ receptor.nombre }}</a>
+        </h5>
+    </div>
+
+    <!-- MENSAJES -->
+    <div class="mensajes">
+        @for (mensaje of mensajes; track mensaje.id) {
+            <div class="mb-2 d-flex" [class]="esMio(mensaje) ? 'justify-content-end' : 'justify-content-start'">
+                <div class="p-2 rounded" [class]="esMio(mensaje) ? 'bg-primary text-white' : 'bg-light text-dark'">
+                    {{ mensaje.texto }}
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- ESCRIBIR MENSAJE -->
+    <div class="d-flex p-3 entradaTexto">
+        <input type="text" class="form-control me-2" [(ngModel)]="nuevoMensaje" placeholder="Escribe tu mensaje...">
+        <button class="btn btn-primary" (click)="enviarMensaje()">Enviar</button>
+    </div>
+</div>

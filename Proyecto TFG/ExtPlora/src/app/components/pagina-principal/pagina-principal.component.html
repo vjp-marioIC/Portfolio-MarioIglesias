@@ -1,0 +1,21 @@
+<div class="containerPaginaPrincipal col-md-12 p-5">
+
+    <!-- Buscador de sitios -->
+    <div class="d-flex col-lg-8 col-md-10 col-sm-12 mx-auto mb-4 justify-content-center">
+        <input [(ngModel)]="filtroBusqueda" type="text" class="form-control me-2 barraBusqueda" id="busquedaSitios" placeholder="Buscar sitio ...">
+        <button class="btn btn-outline-light botonBusqueda" type="submit">
+            <i class="bi bi-search"></i> Buscar
+        </button>
+    </div>
+
+    <h1 class="mb-5 text-center">Explora sitios de nuestra tierra</h1>
+
+    <div class="row">
+        <!-- Muestra todos los sitios de la aplicación -->
+        @for(sitio of sitios | filtroSitio: filtroBusqueda; track sitio.id) {
+            <div class="col-md-4 mb-4">
+                <app-tarjeta-sitio [sitio]="sitio"></app-tarjeta-sitio>
+            </div>
+        }
+    </div>
+</div>

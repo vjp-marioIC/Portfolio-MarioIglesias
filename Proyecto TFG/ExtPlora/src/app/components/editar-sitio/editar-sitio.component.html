@@ -1,0 +1,31 @@
+<form [formGroup]="sitioForm" (ngSubmit)="guardarDatos()">
+
+    <!-- Nombre -->
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" formControlName="nombre" class="form-control" [value]="sitio.nombre">
+    </div>
+
+    <!-- Coordenadas -->
+    <div class="mb-3">
+        <label class="form-label">Selecciona la ubicación en el mapa</label>
+        <div id="mapaEditar"></div>
+    </div>
+
+    <!-- Imagen -->
+    <div class="mb-3">
+        <label for="imagen" class="form-label">Imagen</label>
+        <p>Si no seleccionas ninguna imagen, se mantendrá la anterior.</p>
+        <input id="imagen" class="form-control" type="file" accept="image/*" (change)="seleccionarImg($event)">
+    </div>
+
+    <!-- Zona -->
+    <div class="mb-3">
+        <p class="miLabel">Selecciona la zona</p>
+        <p>Si no seleccionas ninguna zona, se mantendrá la anterior.</p>
+        <app-mapa (enviarIdZona)="actualizarIdZona($event)"></app-mapa>
+    </div>
+
+    <!-- Botón de envío -->
+    <button type="submit" class="btn btn-primary" [disabled]="sitioForm.invalid">Guardar</button>
+</form>

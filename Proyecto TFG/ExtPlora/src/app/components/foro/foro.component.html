@@ -1,0 +1,19 @@
+<div class="containerForo mt-4">
+    <h2>FORO</h2>
+
+    <!-- Creación de nuevo post -->
+    <div class="card mt-4 mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Crear Nuevo Post</h5>
+            <textarea [(ngModel)]="nuevoPost" class="form-control mb-2 titulo" rows="3" placeholder="Escribe el Título del Post"></textarea>
+            <textarea [(ngModel)]="nuevaDescripcion" class="form-control mb-2" rows="3" placeholder="Descripción del Post"></textarea>
+
+            <button class="btn btn-primary mt-2" (click)="crearPost()">Publicar</button>
+        </div>
+    </div>
+
+    <!-- Muestra todos los posts -->
+    @for(post of posts; track post.id) {
+        <app-post [post]="post"></app-post>
+    }
+</div>

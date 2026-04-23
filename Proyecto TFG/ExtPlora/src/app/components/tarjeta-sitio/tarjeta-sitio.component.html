@@ -1,0 +1,84 @@
+<div class="card d-flex flex-column h-100 cardSitio">
+
+    <!-- Imagen del sitio -->
+    <a [routerLink]="['/detallesSitio', sitio.id]">
+        <img [src]="'http://localhost/ExtPlora/imagenes/imgSitios/' + sitio.imagen" class="card-img-top"
+            [alt]="sitio.nombre">
+    </a>
+
+    <div class="card-body">
+        <h5 class="card-title d-flex justify-content-between align-items-center">
+            {{ sitio.nombre }}
+
+            <!-- Botón de me gusta -->
+            <a (click)="$event.preventDefault(); $event.stopPropagation(); meGusta()">
+                <i class="bi" [class]="like ? 'bi-heart-fill text-danger' : 'bi-heart'"></i>
+            </a>
+        </h5>
+
+        <!-- Autor del sitio -->
+        <p class="card-text">
+            <strong>De: </strong>
+            <a [routerLink]="['/perfilUsuario/' + sitio.idUsuario]">{{ sitio.nombreUsuario }}</a>
+        </p>
+
+        <!-- Fecha de publicación -->
+        <p class="card-text">
+            <strong>Fecha: </strong>{{ sitio.fecha | date:'dd/MM/yyyy' }}
+        </p>
+
+        <!-- Menú desplegable -->
+        @if(idUsuario === sitio.idUsuario) {
+        <div class="position-absolute bottom-0 end-0 m-2 botonDesplegable" (click)="$event.stopPropagation();">
+            <i class="bi bi-three-dots-vertical" data-bs-toggle="dropdown"></i>
+
+            <ul class="dropdown-menu dropdown-menu-end bg-dark p-2">
+                <li><a class="dropdown-item text-light" [routerLink]="['/editarSitio', sitio.id]">Editar</a></li>
+                <li>
+                    <a class="dropdown-item text-danger" (click)="$event.stopPropagation(); eliminarSitio(sitio.id);">Eliminar</a>
+                </li>
+            </ul>
+        </div>
+        }
+
+        <!-- Botón de mostrar comentarios -->
+        <div class="d-flex align-items-center mt-2">
+            <i class="bi bi-chat-dots"
+                (click)="$event.preventDefault(); $event.stopPropagation(); mostrarComentarios = !mostrarComentarios"></i>
+            @if(comentarios.length > 0) {
+            <span class="ms-2">{{ comentarios.length }}</span>
+            }
+        </div>
+
+        <!-- Comentarios del sitio -->
+        @if(mostrarComentarios) {
+        <div class="comentarios mt-3" (click)="$event.preventDefault(); $event.stopPropagation();">
+            <!-- Lista de comentarios -->
+            <div class="mt-2 comentario">
+                @for(comentario of comentarios; track comentario.id) {
+                <div>
+                    <div class="comentario p-2 border-bottom">
+                        <strong>De
+                            <a [routerLink]="['/perfilUsuario/' + comentario.idUsuario]">
+                                {{ comentario.nombreUsuario }}
+                            </a>
+                        </strong>
+                        <p class="mb-1">{{ comentario.texto }}</p>
+                        <div class="mt-auto text-end fechaHora">
+                            {{ comentario.fecha | date:'short' }}
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <!-- Escribir un nuevo comentario -->
+            <div class="form-group d-flex align-items-center gap-2 mt-3">
+                <input type="text" class="form-control" [(ngModel)]="nuevoComentario"
+                    placeholder="Escribe un comentario . . ." />
+                <button class="btn btn-primary" (click)="publicarComentario()"><i class="bi bi-send"></i></button>
+            </div>
+        </div>
+        }
+    </div>
+</div>

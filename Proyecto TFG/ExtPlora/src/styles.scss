@@ -1,0 +1,236 @@
+body.modo-oscuro {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-claro {
+    background-color: #75a871d3; 
+    color: black;
+}
+
+body.modo-oscuro nav {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-oscuro footer {
+    background-color: #222;
+    color: white;
+}
+
+body.letra-pequena *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+    font-size: 12px;
+}
+
+body.letra-mediana *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+    font-size: 16px;
+}
+
+body.letra-grande *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+    font-size: 20px;
+}
+
+/*#######################################################################################################################*/
+/*######################################## PÁGINA PRINCIPAL ########################################################*/
+
+body.modo-oscuro .containerPaginaPrincipal {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-claro .containerPaginaPrincipal {
+    background-color: #ebd1af;
+    color: black;
+}
+
+/*#######################################################################################################################*/
+/*############################### TARJETA DEL SITIO #############################################################*/
+
+body.modo-oscuro .cardSitio {
+    background-color: #4d4d4d;
+    color: white;
+}
+
+body.modo-oscuro .cardSitio .comentario {
+    background-color: #393939;
+    color: white;
+}
+
+body.modo-claro .cardSitio {
+    background-color: white;
+    color: black;
+}
+
+body.modo-claro .cardSitio .comentario {    
+    background-color: rgb(235, 235, 235);
+    color: black;
+}
+
+/*#######################################################################################################################*/
+/*############################### PERFIL DE USUARIO #############################################################*/
+
+body.modo-oscuro .containerPerfilUsuario .cardPerfilUsuario {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-oscuro .containerPerfilUsuario .card-body a.enlaceMensajeDirecto {
+    color: white;
+}
+
+body.modo-oscuro .containerPerfilUsuario .divPublicaciones {
+    border-bottom: 3px solid white;
+}
+
+body.modo-claro .containerPerfilUsuario .cardPerfilUsuario {
+    background-color: #3B2417;
+    padding: 10px;
+    color: white;
+}
+
+body.modo-claro .containerPerfilUsuario .card-body p.correoElectronico {
+    color: rgb(187, 187, 187);
+}
+
+body.modo-claro .containerPerfilUsuario .card-body a.enlaceMensajeDirecto {
+    color: white;
+}
+
+body.modo-claro .containerPerfilUsuario .divPublicaciones {
+    border-bottom: 3px solid black;
+}
+
+/*#######################################################################################################################*/
+/*############################### CONFIGURACIÓN #############################################################*/
+
+body.modo-oscuro .cardConfiguracion {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-oscuro .cardConfiguracion .card-header {
+    background-color: #222;
+    color: white;
+    border-bottom: 1px solid white;
+}
+
+body.modo-oscuro .cardConfiguracion form {
+    background-color: rgb(49, 49, 49);
+    border: 1px solid rgb(116, 116, 116);
+    border-radius: 15px;
+}
+
+body.modo-oscuro .cardConfiguracion .letraYtema {
+    background-color: rgb(49, 49, 49);
+    border: 1px solid rgb(116, 116, 116);
+}
+
+body.modo-claro .cardConfiguracion {
+    background-color: #a3d97c6a;
+    color: black;
+}
+
+body.modo-claro .cardConfiguracion .card-header {
+    background-color: #805D3B;
+    color: white;
+}
+
+body.modo-claro .cardConfiguracion form {
+    background-color: #ebd1af;
+    border: 1px solid black;
+    border-radius: 15px;
+}
+
+body.modo-claro .cardConfiguracion .letraYtema {
+    background-color: #ebd1af;
+    border: 1px solid black;
+}
+
+/*#######################################################################################################################*/
+/*############################### BANDEJA DE MENSAJES DIRECTOS #############################################################*/
+
+body.modo-oscuro .containerBandejaMensajesDirectos {
+    background-color: #363636;
+    color: white;
+}
+
+body.modo-oscuro .containerBandejaMensajesDirectos .divCadaMensajeUsuario {
+    background-color: #222;
+    color: white;
+    border-bottom: 1px solid rgb(159, 159, 159);
+}
+
+body.modo-claro .containerBandejaMensajesDirectos {
+    background-color: #ebd1af;
+    color: black;
+}
+
+body.modo-claro .containerBandejaMensajesDirectos .divCadaMensajeUsuario {
+    background-color: #3b2417;
+    color: white;
+    border-bottom: 1px solid #222;
+}
+
+/*#######################################################################################################################*/
+/*############################### MENSAJE DIRECTO #############################################################*/
+
+body.modo-oscuro .containerChat {
+    background-color: #363636;
+    color: white;
+}
+
+body.modo-oscuro .containerChat .mensajes {
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+}
+
+body.modo-claro .containerChat {
+    background-color: #ebd1af;
+    color: black;
+}
+
+body.modo-claro .containerChat .mensajes {
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+}
+
+/*#######################################################################################################################*/
+/*############################### FORO #############################################################*/
+
+body.modo-oscuro .containerForo .card-body {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-oscuro .containerForo .card-body textarea {
+    background-color: #222;
+    color: white;
+}
+
+body.modo-claro .containerForo .card-body {
+    background-color: #ebd1af;
+    color: black;
+}
+
+/*#######################################################################################################################*/
+/*############################### BUSCADOR #############################################################*/
+
+body.modo-oscuro .containerBuscador .formulario {
+    background-color: #363636;
+    color: white;
+}
+
+body.modo-oscuro .containerBuscador .listaSitios {
+    background-color: #363636;
+    color: white;
+}
+
+body.modo-claro .containerBuscador .formulario {
+    background-color: #ebd1af;
+    color: black;
+}
+
+body.modo-claro .containerBuscador .listaSitios {
+    background-color: #ebd1af;
+    color: black;
+}
